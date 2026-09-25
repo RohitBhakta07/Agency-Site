@@ -141,6 +141,12 @@ export async function POST(request: NextRequest) {
     // 5. Durable storage & Idempotency check with salted hash
     const saveResult = globalInquiryStore.save(validation.sanitizedData, ipHash);
 
+    // Asynchronous write to Supabase if configured (without blocking response)
+    const storedRecord = globalInquiryStore.get(saveResult.reference);
+    if (storedRecord && !saveResult.isDuplicate) {
+      globalInquiryStore.persistToDatabase(storedRecord).catch(() => {});
+    }
+
     // 6. Safe telemetry logging (no PII or message content)
     console.info(
       `[Inquiry Success] event=${eventId} ref=${saveResult.reference} service=${validation.sanitizedData.service} duplicate=${saveResult.isDuplicate}`

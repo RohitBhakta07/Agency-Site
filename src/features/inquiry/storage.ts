@@ -48,10 +48,30 @@ export class InquiryStore {
     return Array.from(this.inquiries.values());
   }
 
-  clear(): void {
-    this.inquiries.clear();
-    this.idempotencyIndex.clear();
+  async persistToDatabase(record: StoredInquiry): Promise<boolean> {
+    try {
+      const { createAdminClient } = await import('@/lib/supabase/admin');
+      const supabase = createAdminClient();
+      if (!supabase) return false;
+
+      const { error } = await supabase.from('inquiries').insert({
+        reference: record.reference,
+        name: record.name,
+        email: record.email,
+        company: record.company,
+        service: record.service,
+        message: record.message,
+        status: record.status,
+        ip_hash: record.ipHash,
+        created_at: record.submittedAt,
+      });
+
+      return !error;
+    } catch {
+      return false;
+    }
   }
 }
 
 export const globalInquiryStore = new InquiryStore();
+

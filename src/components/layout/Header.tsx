@@ -44,6 +44,9 @@ export function Header() {
 
         {/* Primary Action Button */}
         <div className="header-actions">
+          <Link href="/login" className="btn btn-sm btn-secondary header-login">
+            Client Office
+          </Link>
           <Link href="/contact" className="btn btn-sm btn-primary header-cta">
             Book Discovery <ArrowRight size={14} />
           </Link>

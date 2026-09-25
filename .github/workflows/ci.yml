@@ -10,6 +10,10 @@ jobs:
   verify:
     name: Typecheck, Test, and Build
     runs-on: ubuntu-latest
+    env:
+      NEXT_PUBLIC_SUPABASE_URL: "https://placeholder-project.supabase.co"
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.e30.placeholder"
+      SUPABASE_SERVICE_ROLE_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.e30.placeholder"
 
     steps:
       - name: Checkout Repository
@@ -20,26 +24,20 @@ jobs:
         with:
           node-version: 20
           cache: 'npm'
-          cache-dependency-path: agency-site/package-lock.json
 
       - name: Install Dependencies
-        working-directory: agency-site
         run: npm ci
 
       - name: Secret Leak Prevention Check
-        working-directory: agency-site
         run: |
           echo "Verifying no live production secrets or private keys are committed..."
           ! grep -rE "sk-[a-zA-Z0-9]{20,}|ghp_[a-zA-Z0-9]{20,}|xox[baprs]-[a-zA-Z0-9]{10,}" src/
 
       - name: TypeScript Typecheck
-        working-directory: agency-site
         run: npm run typecheck
 
       - name: Automated Unit Tests
-        working-directory: agency-site
         run: npm test
 
       - name: Next.js Production Build
-        working-directory: agency-site
         run: npm run build

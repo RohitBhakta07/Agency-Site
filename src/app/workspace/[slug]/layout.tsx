@@ -11,6 +11,7 @@ import {
   BarChart3,
   LogOut,
   ExternalLink,
+  PhoneCall,
 } from 'lucide-react';
 
 export default function WorkspaceLayout({
@@ -25,6 +26,7 @@ export default function WorkspaceLayout({
   const navItems = [
     { label: '3D Office', href: `/workspace/${slug}/office`, icon: Building2 },
     { label: 'Automations', href: `/workspace/${slug}/automations`, icon: Cpu },
+    { label: 'Voice AI', href: `/workspace/${slug}/voice`, icon: PhoneCall },
     { label: 'Approvals', href: `/workspace/${slug}/approvals`, icon: CheckSquare, badge: '1' },
     { label: 'Value & ROI', href: `/workspace/${slug}/reports`, icon: BarChart3 },
   ];

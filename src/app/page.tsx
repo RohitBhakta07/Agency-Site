@@ -9,6 +9,7 @@ import { FaqSection } from '@/components/marketing/FaqSection';
 import { FinalCta } from '@/components/marketing/FinalCta';
 import { servicesData, plannedServices } from '@/content/services';
 import { ArrowRight, CheckCircle2, Sliders, Layers } from 'lucide-react';
+import { ScrollOffice3D } from '@/components/marketing/ScrollOffice3D';
 
 export default function HomePage() {
   const supportedConnectors = [
@@ -31,7 +32,10 @@ export default function HomePage() {
       {/* 1. Hero with Integrated Interactive Workflow Player */}
       <Hero />
 
-      {/* 2. Fit and Operational Pain Section */}
+      {/* 2. 3D Scroll-Reactive Spatial Infrastructure Showcase */}
+      <ScrollOffice3D />
+
+      {/* 3. Fit and Operational Pain Section */}
       <section className="section fit-section">
         <div className="container">
           <div className="fit-header">

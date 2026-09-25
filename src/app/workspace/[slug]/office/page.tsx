@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { StationData } from '@/features/office-3d/types';
 import { OfficeSchematic2D } from '@/features/office-3d/office-schematic-2d';
+import { MiniMilitiaOffice } from '@/features/office-3d/mini-militia-office';
 
 // Dynamically import Three.js 3D viewport without SSR to ensure pure WebGL client mounting
 const OfficeViewport = dynamic(
@@ -36,7 +37,7 @@ const OfficeViewport = dynamic(
 );
 
 export default function WorkspaceOfficePage() {
-  const [viewMode, setViewMode] = useState<'3d' | '2d' | 'list'>('3d');
+  const [viewMode, setViewMode] = useState<'militia' | '3d' | '2d' | 'list'>('militia');
 
   const summaryMetrics = [
     { label: 'Active Automations', value: '3', change: 'All healthy', icon: Cpu, color: 'var(--color-primary)' },
@@ -122,12 +123,21 @@ export default function WorkspaceOfficePage() {
         <div className="view-toggle">
           <button
             type="button"
+            className={`toggle-btn ${viewMode === 'militia' ? 'active' : ''}`}
+            onClick={() => setViewMode('militia')}
+            title="Mini Militia 2D Tactical Game Map with Animated Soldiers"
+          >
+            <Grid size={14} />
+            <span>🎮 2D Game Office (Mini Militia)</span>
+          </button>
+          <button
+            type="button"
             className={`toggle-btn ${viewMode === '3d' ? 'active' : ''}`}
             onClick={() => setViewMode('3d')}
             title="3D Virtual Isometric Office with Animated Courier"
           >
             <Layers size={14} />
-            <span>3D Walking Office</span>
+            <span>3D Isometric Office</span>
           </button>
           <button
             type="button"
@@ -151,6 +161,12 @@ export default function WorkspaceOfficePage() {
       </div>
 
       {/* Main Office Viewport Mode */}
+      {viewMode === 'militia' && (
+        <div className="office-canvas-container">
+          <MiniMilitiaOffice stations={stations} />
+        </div>
+      )}
+
       {viewMode === '3d' && (
         <div className="office-canvas-container">
           <OfficeViewport stations={stations} />

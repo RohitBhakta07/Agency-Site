@@ -14,7 +14,10 @@ export class WebhookDeduplicator {
   /**
    * Checks if an idempotency key or payload has already been received.
    */
-  isDuplicate(key: string, payload: Record<string, unknown>): { duplicate: boolean; existingRecord?: DedupRecord } {
+  isDuplicate(
+    key: string,
+    payload: Record<string, unknown>
+  ): { duplicate: boolean; conflict?: boolean; existingRecord?: DedupRecord } {
     const payloadHash = hashPayload(payload);
     const existing = this.cache.get(key);
 
@@ -22,12 +25,13 @@ export class WebhookDeduplicator {
       // Check if expired
       if (Date.now() - existing.processedAt > this.ttlMs) {
         this.cache.delete(key);
-        return { duplicate: false };
+        return { duplicate: false, conflict: false };
       }
-      return { duplicate: true, existingRecord: existing };
+      const isConflict = existing.payloadHash !== payloadHash;
+      return { duplicate: !isConflict, conflict: isConflict, existingRecord: existing };
     }
 
-    return { duplicate: false };
+    return { duplicate: false, conflict: false };
   }
 
   /**

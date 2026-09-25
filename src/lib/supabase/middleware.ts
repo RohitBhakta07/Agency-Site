@@ -30,6 +30,22 @@ export async function updateSession(request: NextRequest) {
     },
   });
 
+  // Webhooks and public intake endpoints do not use browser auth cookies
+  const pathname = request.nextUrl.pathname;
+  if (
+    pathname.startsWith('/api/webhooks') ||
+    pathname.startsWith('/api/voice/twilio') ||
+    pathname.startsWith('/api/inquiry')
+  ) {
+    return supabaseResponse;
+  }
+
+  // Only query Supabase auth API if an active session cookie is present
+  const hasAuthCookie = request.cookies.getAll().some((c) => c.name.startsWith('sb-'));
+  if (!hasAuthCookie) {
+    return supabaseResponse;
+  }
+
   // Refresh auth token if expired
   await supabase.auth.getUser();
 

@@ -27,12 +27,16 @@ describe('Crypto Utility', () => {
     expect(hashIp('')).toBe('unknown');
   });
 
-  it('hashes payload objects deterministically', () => {
+  it('hashes payload objects deterministically regardless of key order', () => {
     const payload = { service: 'leads', name: 'John Doe', amount: 1500 };
     const hash = hashPayload(payload);
 
     expect(hash).toHaveLength(64);
     expect(hash).toMatch(/^[a-f0-9]{64}$/);
     expect(hashPayload(payload)).toBe(hash);
+
+    // Permuted key order must yield the exact same hash
+    const reordered = { amount: 1500, service: 'leads', name: 'John Doe' };
+    expect(hashPayload(reordered)).toBe(hash);
   });
 });

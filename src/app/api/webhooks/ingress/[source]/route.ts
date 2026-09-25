@@ -52,6 +52,15 @@ export async function POST(
       `idem_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
 
     const dedup = globalDeduplicator.isDuplicate(idempotencyKey, parsedBody);
+    if (dedup.conflict) {
+      return NextResponse.json(
+        {
+          ok: false,
+          error: 'Idempotency conflict: idempotency key re-used with different payload parameters.',
+        },
+        { status: 409 }
+      );
+    }
     if (dedup.duplicate) {
       return NextResponse.json(
         {

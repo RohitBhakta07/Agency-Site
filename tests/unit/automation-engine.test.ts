@@ -86,7 +86,14 @@ describe('Phase 3: Automation Engine, Webhooks, Queue & Connectors', () => {
       // Second delivery: detected as duplicate
       const secondCheck = deduplicator.isDuplicate(key, body);
       expect(secondCheck.duplicate).toBe(true);
+      expect(secondCheck.conflict).toBe(false);
       expect(secondCheck.existingRecord?.result?.runId).toBe('run-100');
+
+      // Third delivery with SAME key but DIFFERENT payload: detected as conflict
+      const conflictingBody = { id: 'evt_001', type: 'lead.created', amount: 9999 };
+      const conflictCheck = deduplicator.isDuplicate(key, conflictingBody);
+      expect(conflictCheck.duplicate).toBe(false);
+      expect(conflictCheck.conflict).toBe(true);
     });
   });
 

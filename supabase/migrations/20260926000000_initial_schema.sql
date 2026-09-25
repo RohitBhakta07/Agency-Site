@@ -223,53 +223,64 @@ $$;
 
 -- RLS Policies
 -- Memberships: User can view their own memberships
+DROP POLICY IF EXISTS memberships_user_select ON public.memberships;
 CREATE POLICY memberships_user_select ON public.memberships
   FOR SELECT TO authenticated
   USING (user_id = auth.uid());
 
 -- Tenants: Members can select the tenant
+DROP POLICY IF EXISTS tenants_member_select ON public.tenants;
 CREATE POLICY tenants_member_select ON public.tenants
   FOR SELECT TO authenticated
   USING (public.is_tenant_member(id));
 
 -- Workspace Configs: Members can view, operators can update
+DROP POLICY IF EXISTS workspace_configs_member_select ON public.workspace_configs;
 CREATE POLICY workspace_configs_member_select ON public.workspace_configs
   FOR SELECT TO authenticated
   USING (public.is_tenant_member(tenant_id));
 
+DROP POLICY IF EXISTS workspace_configs_operator_update ON public.workspace_configs;
 CREATE POLICY workspace_configs_operator_update ON public.workspace_configs
   FOR UPDATE TO authenticated
   USING (public.is_tenant_operator(tenant_id));
 
 -- Workflows: Members can select, operators can insert/update
+DROP POLICY IF EXISTS workflows_member_select ON public.workflows;
 CREATE POLICY workflows_member_select ON public.workflows
   FOR SELECT TO authenticated
   USING (public.is_tenant_member(tenant_id));
 
+DROP POLICY IF EXISTS workflows_operator_all ON public.workflows;
 CREATE POLICY workflows_operator_all ON public.workflows
   FOR ALL TO authenticated
   USING (public.is_tenant_operator(tenant_id));
 
 -- Workflow Versions: Members can select
+DROP POLICY IF EXISTS workflow_versions_member_select ON public.workflow_versions;
 CREATE POLICY workflow_versions_member_select ON public.workflow_versions
   FOR SELECT TO authenticated
   USING (public.is_tenant_member(tenant_id));
 
 -- Runs: Members can view
+DROP POLICY IF EXISTS runs_member_select ON public.runs;
 CREATE POLICY runs_member_select ON public.runs
   FOR SELECT TO authenticated
   USING (public.is_tenant_member(tenant_id));
 
 -- Run Events: Members can view
+DROP POLICY IF EXISTS run_events_member_select ON public.run_events;
 CREATE POLICY run_events_member_select ON public.run_events
   FOR SELECT TO authenticated
   USING (public.is_tenant_member(tenant_id));
 
 -- Approvals: Members can view, approvers/owners can update disposition
+DROP POLICY IF EXISTS approvals_member_select ON public.approvals;
 CREATE POLICY approvals_member_select ON public.approvals
   FOR SELECT TO authenticated
   USING (public.is_tenant_member(tenant_id));
 
+DROP POLICY IF EXISTS approvals_approver_update ON public.approvals;
 CREATE POLICY approvals_approver_update ON public.approvals
   FOR UPDATE TO authenticated
   USING (
@@ -284,11 +295,13 @@ CREATE POLICY approvals_approver_update ON public.approvals
   );
 
 -- Work Units: Members can view
+DROP POLICY IF EXISTS work_units_member_select ON public.work_units;
 CREATE POLICY work_units_member_select ON public.work_units
   FOR SELECT TO authenticated
   USING (public.is_tenant_member(tenant_id));
 
 -- Cost Records: Members with billing access can view
+DROP POLICY IF EXISTS cost_records_member_select ON public.cost_records;
 CREATE POLICY cost_records_member_select ON public.cost_records
   FOR SELECT TO authenticated
   USING (

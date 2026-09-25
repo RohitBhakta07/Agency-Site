@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { createClient } from '@/lib/supabase/client';
-import { ArrowLeft, Shield, Mail, CheckCircle2, AlertCircle } from 'lucide-react';
+import { ArrowLeft, Shield, Mail, CheckCircle2, AlertCircle, Sparkles, ArrowRight } from 'lucide-react';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
@@ -24,15 +24,26 @@ export default function LoginPage() {
     setLoading(true);
     setMessage(null);
 
-    const { error } = await supabase.auth.signInWithOAuth({
-      provider: 'google',
-      options: {
-        redirectTo: `${window.location.origin}/api/auth/callback`,
-      },
-    });
+    try {
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: 'google',
+        options: {
+          redirectTo: `${window.location.origin}/api/auth/callback`,
+        },
+      });
 
-    if (error) {
-      setMessage({ type: 'error', text: error.message });
+      if (error) {
+        setMessage({
+          type: 'error',
+          text: `Google OAuth error: ${error.message}. (Tip: Enable Google provider in Supabase Dashboard, or click the Instant Access button below).`,
+        });
+        setLoading(false);
+      }
+    } catch (err) {
+      setMessage({
+        type: 'error',
+        text: err instanceof Error ? err.message : 'Google OAuth failed to initialize.',
+      });
       setLoading(false);
     }
   };
@@ -65,7 +76,7 @@ export default function LoginPage() {
     } else {
       setMessage({
         type: 'success',
-        text: 'A magic sign-in link has been sent to your email address.',
+        text: 'Magic link dispatched! Note: Please click the link on THIS computer (not on your mobile phone), because the dev server is running on localhost:3000.',
       });
       setEmail('');
     }
@@ -96,6 +107,31 @@ export default function LoginPage() {
         )}
 
         <div className="login-actions">
+          {/* Quick Demo Access Bypass */}
+          <Link
+            href="/workspace/demo/office"
+            className="btn btn-primary demo-access-btn"
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: '0.5rem',
+              width: '100%',
+              marginBottom: '1.25rem',
+              background: 'linear-gradient(135deg, #0284c7 0%, #2563eb 100%)',
+              fontWeight: 600,
+              padding: '0.75rem 1rem',
+              borderRadius: '0.5rem',
+              boxShadow: '0 4px 14px rgba(37, 99, 235, 0.35)',
+              color: '#ffffff',
+              textDecoration: 'none',
+            }}
+          >
+            <Sparkles size={16} />
+            <span>Enter Demo Client Office (Instant Access)</span>
+            <ArrowRight size={16} />
+          </Link>
+
           <button
             type="button"
             className="btn btn-secondary google-btn"

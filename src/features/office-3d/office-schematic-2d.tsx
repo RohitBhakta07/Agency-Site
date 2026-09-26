@@ -15,6 +15,8 @@ export function OfficeSchematic2D({ stations }: OfficeSchematic2DProps) {
 
   const getStationIcon = (key: DepartmentKey) => {
     switch (key) {
+      case 'reception':
+        return Inbox;
       case 'supervisor':
         return Cpu;
       case 'leads':
@@ -23,6 +25,8 @@ export function OfficeSchematic2D({ stations }: OfficeSchematic2DProps) {
         return LifeBuoy;
       case 'onboarding':
         return Users;
+      default:
+        return Cpu;
     }
   };
 

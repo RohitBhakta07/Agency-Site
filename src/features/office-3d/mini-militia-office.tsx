@@ -61,6 +61,7 @@ export function MiniMilitiaOffice({ stations, onStationSelect }: MiniMilitiaOffi
   const roomCoords: Record<DepartmentKey | 'hq' | 'comms', { x: number; y: number; name: string }> = {
     hq: { x: 50, y: 50, name: 'Central Command Bunker (Supervisor)' },
     supervisor: { x: 50, y: 50, name: 'Central Command Bunker (Supervisor)' },
+    reception: { x: 50, y: 88, name: 'Intake Reception Gate' },
     leads: { x: 20, y: 25, name: 'Growth Armory (Lead Qualifier)' },
     support: { x: 80, y: 25, name: 'Support Defense Bunker (Analyst)' },
     onboarding: { x: 20, y: 75, name: 'Engineering Launchpad (Onboarding)' },
